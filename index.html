@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Name | Full Stack Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #020617;
+      --accent: #38bdf8;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1d283a 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), transparent);
+      padding: 24px 24px 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .hero-text h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .hero-text h2 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .hero-summary {
+      font-size: 14px;
+      color: var(--text-main);
+      max-width: 540px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: 13px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #020617;
+      font-weight: 600;
+      border-color: transparent;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .hero-bottom {
+        align-items: flex-start;
+      }
+    }
+
+    section {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 18px 18px 16px;
+      margin-bottom: 12px;
+    }
+
+    section h3 {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill {
+      font-size: 12px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .pill.highlight {
+      border-color: rgba(56, 189, 248, 0.7);
+      color: #e0f2fe;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), transparent);
+    }
+
+    .timeline-item {
+      margin-bottom: 10px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .timeline-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .project-item {
+      margin-bottom: 10px;
+    }
+
+    .project-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .project-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .contact-list {
+      font-size: 13px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .contact-list a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">Portfolio</div>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-top">
+        <div class="avatar">Y</div>
+        <div class="hero-text">
+          <h1>Your Name</h1>
+          <h2>Full Stack .NET & React Developer</h2>
+          <div class="hero-meta">
+            5+ years | Product engineering | Distributed systems | India
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-summary">
+          Full stack engineer specialized in building scalable web applications using
+          <strong>.NET</strong>, <strong>React</strong> and SQL. Experienced in high-traffic
+          systems, clean architecture, performance optimization, and shipping reliable products for enterprise clients.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="mailto:youremail@example.com">Contact Me</a>
+          <a class="btn" href="https://github.com/your-username" target="_blank">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/your-profile" target="_blank">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div>
+        <section id="experience">
+          <h3>Experience</h3>
+
+          <div class="timeline-item">
+            <div class="timeline-title">Senior Software Engineer · Company Name</div>
+            <div class="timeline-meta">2022 – Present · .NET, React, Microservices</div>
+            <p class="timeline-desc">
+              Leading development of web applications with a strong focus on clean architecture,
+              API design, SQL optimization, and production stability. Collaborating closely with
+              product and QA to ship features incrementally.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-title">Software Engineer · Previous Company</div>
+            <div class="timeline-meta">2019 – 2022 · .NET Core, Angular/React, SQL Server</div>
+            <p class="timeline-desc">
+              Built and maintained enterprise applications, implemented new modules end-to-end,
+              improved performance of critical flows, and worked on integrations with third-party APIs.
+            </p>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h3>Projects</h3>
+
+          <div class="project-item">
+            <div class="project-name">Project One – Internal Management System</div>
+            <div class="project-meta">.NET 8 · React · SQL Server</div>
+            <p class="project-desc">
+              Designed and implemented core modules for user management, role-based access,
+              and reporting dashboards. Focused on maintainable architecture, reusable components,
+              and efficient database queries.
+            </p>
+          </div>
+
+          <div class="project-item">
+            <div class="project-name">Project Two – Desktop/Web Hybrid App</div>
+            <div class="project-meta">.NET · Electron / Browser · REST APIs</div>
+            <p class="project-desc">
+              Built a desktop-style experience running in browser / Electron, consuming backend APIs,
+              handling authentication, and providing a smooth UX for end users on LAN.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section id="skills">
+          <h3>Skills</h3>
+
+          <div class="pill-row">
+            <span class="pill highlight">C# / .NET 6+ / .NET 8</span>
+            <span class="pill highlight">React</span>
+            <span class="pill">TypeScript</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">Entity Framework</span>
+            <span class="pill">SQL Server</span>
+            <span class="pill">Git / GitHub</span>
+            <span class="pill">Microservices</span>
+            <span class="pill">Message Queues</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Highlights</h3>
+          <ul style="list-style:none; font-size:13px; display:grid; gap:6px;">
+            <li>• Experience with high-concurrency, database-heavy systems</li>
+            <li>• Comfortable owning features end-to-end (backend + frontend)</li>
+            <li>• Strong focus on code quality, testing, and observability</li>
+            <li>• Used to collaborating with cross-functional teams</li>
+          </ul>
+        </section>
+
+        <section id="contact">
+          <h3>Contact</h3>
+          <div class="contact-list">
+            <div>Email: <a href="mailto:youremail@example.com">youremail@example.com</a></div>
+            <div>GitHub: <a href="https://github.com/your-username" target="_blank">github.com/your-username</a></div>
+            <div>LinkedIn: <a href="https://www.linkedin.com/in/your-profile" target="_blank">linkedin.com/in/your-profile</a></div>
+            <div>Location: India (Open to Remote / Relocation)</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Last updated: 2025 · Update this page whenever you add new projects.
+    </footer>
+  </div>
+</body>
+</html>
